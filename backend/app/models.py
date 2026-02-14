@@ -8,6 +8,7 @@ class SolubilityEnum(str, Enum):
     MEDIUM = "Medium"
     GOOD = "Good"
 
+
 class MoleculeRow(BaseModel):
     row_id: int
     smiles: str
@@ -20,7 +21,9 @@ class MoleculeRow(BaseModel):
     heavy_atom_count: int = Field(alias="heavyatomcount")
     fraction_csp3: float = Field(alias="fractioncsp3")
     num_rotatable_bonds: int = Field(alias="numrotatablebonds")
-    predicted_solubility: Optional[SolubilityEnum] = Field(default=None, alias="predictedsolubility")
-    
+    predicted_solubility: Optional[SolubilityEnum] = Field(
+        default=None, alias="predictedsolubility"
+    )
+
     class Config:
         populate_by_name = True  # Allows using either the field name or alias
