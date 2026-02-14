@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.13
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^backend/.*\.py$
+      - id: ruff-format
+        files: ^backend/.*\.py$
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.15.0
+    hooks:
+      - id: mypy
+        files: ^backend/.*\.py$
+        args: [--ignore-missing-imports]
+        additional_dependencies:
+          - pydantic==2.10.6
+          - fastapi==0.115.6
+          - pandas==2.2.3
+          - types-python-dateutil
